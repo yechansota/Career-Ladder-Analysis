@@ -462,6 +462,28 @@ The missingness **means different things in the two groups**: new hires with edu
 
 **FY2015 files carried mixed versions (v2/v3)**, but excluding them does not move the result, so the analysis window is kept.
 
+### Checks added in December 2026
+
+`estimate_checks.py` and `incumbent_checks.py` test the main results against the objections a reviewer is most likely to raise. **Where they differ from statements elsewhere in this README, the results below are the current reading.**
+
+| Check | GS-13+ gap [95% CI] |
+|---|---:|
+| Main model | 11.81 [9.54, 14.08] |
+| Four-digit occupational series instead of the two-digit group | **7.89** [6.29, 9.49] |
+| Occupational series, Defense excluded | 8.33 [7.30, 9.36] |
+| Occupational series and agency subelement | 6.54 [5.08, 8.00] |
+| Removed prior-service records kept as new hires | 10.45 [8.55, 12.36] |
+| All new hires with recorded service removed | 12.06 [9.43, 14.69] |
+| Main model, clustered by department | 11.81 [9.07, 14.55] |
+| Main model, leave-one-department-out jackknife | 11.81 [6.79, 16.83] |
+
+- **About a third of the main gap reflects detailed occupation.** It also explains most of the difference that Defense makes.
+- **Human Resources is less closed than the group figure suggests.** 53.1% of its new hires are assistants (series 0203), none at GS-13 or above. Among specialists (series 0201) 14.0% of new hires and 45.0% of transfers enter at GS-13 or above.
+- **Same-age incumbents:** within the same occupational series the median shortfall of new hires is one grade from age 25, and zero at 50-54. Transfers stay at zero.
+- **Veterans:** among transfers, veterans have lower odds of GS-13 entry (log-odds -0.41, SE 0.05), so the smaller gap for veterans is not only an effect of preference.
+- **Career ladders are not ruled out.** Restricting to entry grade 11 and above selects on the outcome, and the raw odds ratio falls from 4.3 to 2.0.
+- **Seniority slopes by department size:** the difference comes mainly from very small departments. Among the 42 departments with at least 200 employees it is 0.0960 against 0.0864 (p = .36).
+
 ---
 
 ## 9. Figures
@@ -492,6 +514,9 @@ README.md                    This document
 config.py                    Single source for window, filters, codes, thresholds
 ingest.py                    Version-pinned download with manifest
 build_analysis.py            DuckDB analysis tables
+estimate.py                  Main threshold models with cluster-robust SE, H1-H5, robustness, veterans
+estimate_checks.py           Checks on the main models: finer job controls, prior-service rule, department clustering
+incumbent_checks.py          Checks on the same-age incumbent comparison
 aggregate.py                 Empirical Bayes shrinkage, cell suppression, Parity Index
 analyze_extensions.py        Integrity audit, sample cascade, occupation levels, agency axes, veteran strata
 analyze_age.py               Age/tenure channel, seniority slope, education ceiling
@@ -501,7 +526,7 @@ make_annotations.py          Chart annotation layer for institutional changes an
 01_doorway.png ... 10_robustness.png   Figures used in this README
 ```
 
-**Referenced in this README but not yet published:** `estimate.py` (threshold-ladder GLM with cluster-robust SE, H1-H5), `analyze_credentials.py`, `make_dashboard.py`, `requirements.txt`, `README_KO.md`, `PUBLISHING.md`, the `docs/` folder (explainers, research design, schema audit) and the `archive/` folder (diagnostic and patch history).
+**Referenced in this README but not yet published:** `analyze_credentials.py`, `make_dashboard.py`, `requirements.txt`, `README_KO.md`, `PUBLISHING.md`, the `docs/` folder (explainers, research design, schema audit) and the `archive/` folder (diagnostic and patch history).
 
 ---
 
@@ -514,12 +539,14 @@ python ingest.py --scope main        # FY2015-2024, about 700 MB, one time
 python make_annotations.py
 python build_analysis.py             # builds the DuckDB tables
 python aggregate.py
-python estimate.py                   # H1-H5 and Ancillary A (not yet published)
+python estimate.py                   # H1-H5 and Ancillary A (use a machine with more than 16 GB of memory)
 python analyze_extensions.py         # integrity audit and extensions
 python analyze_age.py                # age/tenure and education axes
 python analyze_credentials.py        # credential rules, geography, step channel (not yet published)
 python verify_02.py
 python verify_03.py
+python estimate_checks.py            # checks on the main models, after verify_02.py
+python incumbent_checks.py           # checks on the incumbent comparison
 python make_dashboard.py             # -> docs/dashboard.html (not yet published)
 python make_dashboard.py --lang en   # -> docs/dashboard_en.html (not yet published)
 ```
