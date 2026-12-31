@@ -64,6 +64,8 @@ Reading only one of the three produces the wrong conclusion. **A** without **B**
 | 50-54 | **−1 grade** | 58.7% |
 
 > **Where grade placement cannot be negotiated, someone hired in from outside starts one to two grades below an internal employee of the same age.** That is the reverse of the starting hypothesis.
+>
+> **Update (December 2026):** within the same four-digit occupational series the median shortfall is one grade from age 25 and zero at 50-54 (see *Checks added in December 2026*).
 <img width="1790" height="1417" alt="01_doorway" src="https://github.com/user-attachments/assets/7d58030b-486d-4ded-ad24-03e7dae69653" />
 
 **Comparisons B and C.**
@@ -268,6 +270,8 @@ Compared against incumbents of the same age (813,000 matched, 96.6%), **with spr
 
 ### Finding 3 — HR and procurement are the most closed; IT the most open
 
+**Update (December 2026):** this ranking uses two-digit occupational groups. At the series level HR is less closed than the group figure suggests: assistants (0203) are 53.1% of HR new hires, and among specialists (0201) 14.0% of new hires and 45.0% of transfers enter at GS-13 or above. See *Checks added in December 2026*.
+
 **Reading the gap alone inverts the conclusion**, so absolute rates on both sides are shown.
 
 | Occupation | Transfers ≥13 | New hires ≥13 | Gap |
@@ -335,6 +339,8 @@ Slopes come from a median split of 59 departments. **The per-department gaps abo
 
 **Practical interpretation** — **in small organisations neither path works.** The binding constraint is not culture but **the count of senior posts**. The intuition *"we're small and nimble, so we're open"* runs against the data.
 
+**Update (December 2026):** the seniority-slope difference comes mainly from very small departments. Among the 42 departments with at least 200 employees it is 0.0960 against 0.0864 (p = .36). The size × transfer interaction above is unchanged.
+
 **Defense holds 44% of all transfers (62,177/141,388) while showing the smallest gap**, so the headline estimate is effectively Defense-weighted (excluding it: 11.81 → 14.25 pp).
 
 ---
@@ -356,6 +362,8 @@ Slopes come from a median split of 59 departments. **The per-department gaps abo
 | Supervisory | +0.862 | −0.942 | **−0.080** |
 
 **For supervisory entry the advantage vanishes almost exactly on the transfer path.** The effect appears where the law reaches and only there, which makes it **an effect of the rule, not of veterans themselves.**
+
+**Update (December 2026):** among transfers, veterans have lower odds of GS-13 entry (log-odds −0.41, SE 0.05), so the smaller gap for veterans is not only an effect of preference.
 
 <img width="1750" height="1213" alt="06_veteran_paths" src="https://github.com/user-attachments/assets/bf61b2e9-1fd9-4519-bc44-6ec3128d4931" />
 
@@ -458,7 +466,7 @@ The missingness **means different things in the two groups**: new hires with edu
 | Excluding Defense | 14.25 pp | Rises |
 | Excluding missing-education records | 11.87 pp | Unchanged |
 
-**The career-ladder alternative is rejected.** The strongest objection was that *new hires cluster at GS-5/7/9 ladder entry points and structurally cannot reach GS-13.* Removing the ladder range **does not shrink the gap; it grows.** Specification change and sample restriction were separated to confirm this.
+**The career-ladder alternative is not ruled out.** The strongest objection was that *new hires cluster at GS-5/7/9 ladder entry points and structurally cannot reach GS-13.* Removing the ladder range does not shrink the gap; it grows. Specification change and sample restriction were separated to confirm this. **Update (December 2026):** restricting to entry grade 11 and above selects on the outcome, and the raw odds ratio falls from 4.3 to 2.0, so this check cannot reject the career-ladder explanation (see below).
 
 **FY2015 files carried mixed versions (v2/v3)**, but excluding them does not move the result, so the analysis window is kept.
 
@@ -523,17 +531,20 @@ analyze_age.py               Age/tenure channel, seniority slope, education ceil
 verify_02.py                 Spread, education asymmetry, seniority slope re-estimation, collinearity
 verify_03.py                 Education-missingness sensitivity
 make_annotations.py          Chart annotation layer for institutional changes and data limits
+requirements.txt             Python packages used by the scripts (unpinned)
+paper/make_figures.py        Figures 1-3 of the SEDSI 2027 proceedings paper, from values in this README
+paper/Figure1-3 *.png        Those figures
 01_doorway.png ... 10_robustness.png   Figures used in this README
 ```
 
-**Referenced in this README but not yet published:** `analyze_credentials.py`, `make_dashboard.py`, `requirements.txt`, `README_KO.md`, `PUBLISHING.md`, the `docs/` folder (explainers, research design, schema audit) and the `archive/` folder (diagnostic and patch history).
+**Referenced in this README but not yet published:** `analyze_credentials.py`, `make_dashboard.py`, `README_KO.md`, `PUBLISHING.md`, the `docs/` folder (explainers, research design, schema audit) and the `archive/` folder (diagnostic and patch history).
 
 ---
 
 ## 11. Reproducing the Analysis
 
 ```bash
-pip install -r requirements.txt      # requirements.txt not yet published
+pip install -r requirements.txt      # versions are not pinned
 
 python ingest.py --scope main        # FY2015-2024, about 700 MB, one time
 python make_annotations.py
@@ -661,7 +672,7 @@ So the federal figure is **not an estimate of the private sector but a floor.**
 
 **For compensation leads** — this reframes as an **attrition-cost problem.** The wider the internal-external pricing gap, the stronger the incentive to realise it by leaving, and replacement costs more than the gap.
 
-**For HR leaders** — **HR was the most closed occupation in this data.** HR designs the organisation's mobility policy while being the function that admits the least outside perspective, and those leaders then write mobility policy for everyone else. The structure is self-reinforcing.
+**For HR leaders** — **HR was the most closed occupational group in this data** (at the series level the specialist door is less closed; see *Checks added in December 2026*). HR designs the organisation's mobility policy while being the function that admits the least outside perspective, and those leaders then write mobility policy for everyone else. The structure is self-reinforcing.
 
 **A misreading to avoid** — "so stop hiring externally" does not follow. What follows is that **external sourcing is structurally hard in certain jobs**, so **Make/Buy should be decided job by job.**
 
@@ -737,7 +748,7 @@ Predictions were written down before estimation in a local design document. They
 | Question | What the data says |
 |---|---|
 | **What grade for an experienced hire?** | **12 more per 100** matched people reach GS-13+ (16 without matching on age). Raw medians differ by 5 grades (GS-12 vs GS-7) |
-| **Which occupation is most closed?** | HR (new hires reach GS-13+ at **6.8%**), Investigation (5.4%), Legal support (0.8%). IT is 37.9% |
+| **Which occupation is most closed?** | By occupational group, HR (new hires reach GS-13+ at **6.8%**; HR specialists 14.0%), Investigation (5.4%), Legal support (0.8%). IT is 37.9% |
 | **The most striking comparison** | **A first-time entrant into IT (37.9%) matches a transfer into HR (40.7%)** |
 | **Is my organisation open?** | **Smaller means more closed.** The reverse of the "small and nimble" intuition |
 | **Does a degree help?** | It opens the door but does not carry you up. **The threshold is master's level** |
